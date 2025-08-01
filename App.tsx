@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Alert } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import HomeScreen from './src/screens/HomeScreen';
 
 type ScreenType = 'splash' | 'login' | 'home';
 
@@ -33,6 +34,26 @@ export default function App() {
     setCurrentScreen('home');
   };
 
+  const handleLogout = () => {
+    Alert.alert(
+      'Déconnexion',
+      'Êtes-vous sûr de vouloir vous déconnecter ?',
+      [
+        {
+          text: 'Annuler',
+          style: 'cancel',
+        },
+        {
+          text: 'Déconnexion',
+          style: 'destructive',
+          onPress: () => {
+            setCurrentScreen('login');
+          },
+        },
+      ]
+    );
+  };
+
   const renderScreen = () => {
     switch (currentScreen) {
       case 'splash':
@@ -46,14 +67,7 @@ export default function App() {
           />
         );
       case 'home':
-        return (
-          <View style={styles.container}>
-            <Text style={styles.title}>Bienvenue sur Wedding Catering</Text>
-            <Text style={styles.subtitle}>Votre application de traiteurs de mariage</Text>
-            <Text style={styles.message}>Vous êtes maintenant connecté !</Text>
-            <StatusBar style="auto" />
-          </View>
-        );
+        return <HomeScreen onLogout={handleLogout} />;
       default:
         return <SplashScreen onSkip={handleSkip} />;
     }
