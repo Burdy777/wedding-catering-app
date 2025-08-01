@@ -1,26 +1,65 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Alert } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
+import LoginScreen from './src/screens/LoginScreen';
+
+type ScreenType = 'splash' | 'login' | 'home';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [currentScreen, setCurrentScreen] = useState<ScreenType>('splash');
 
   const handleSkip = () => {
-    setIsLoading(false);
+    setCurrentScreen('login');
   };
 
-  if (isLoading) {
-    return <SplashScreen onSkip={handleSkip} />;
-  }
+  const handleBackToSplash = () => {
+    setCurrentScreen('splash');
+  };
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Bienvenue sur Wedding Catering</Text>
-      <Text style={styles.subtitle}>Votre application de traiteurs de mariage</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+  const handleLogin = (email: string, password: string) => {
+    // Simulation de connexion
+    if (email && password) {
+      Alert.alert('Succès', 'Connexion réussie !');
+      setCurrentScreen('home');
+    } else {
+      Alert.alert('Erreur', 'Veuillez remplir tous les champs');
+    }
+  };
+
+  const handleGoogleLogin = () => {
+    // Simulation de connexion Google
+    Alert.alert('Succès', 'Connexion Google réussie !');
+    setCurrentScreen('home');
+  };
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case 'splash':
+        return <SplashScreen onSkip={handleSkip} />;
+      case 'login':
+        return (
+          <LoginScreen
+            onLogin={handleLogin}
+            onGoogleLogin={handleGoogleLogin}
+            onBack={handleBackToSplash}
+          />
+        );
+      case 'home':
+        return (
+          <View style={styles.container}>
+            <Text style={styles.title}>Bienvenue sur Wedding Catering</Text>
+            <Text style={styles.subtitle}>Votre application de traiteurs de mariage</Text>
+            <Text style={styles.message}>Vous êtes maintenant connecté !</Text>
+            <StatusBar style="auto" />
+          </View>
+        );
+      default:
+        return <SplashScreen onSkip={handleSkip} />;
+    }
+  };
+
+  return renderScreen();
 }
 
 const styles = StyleSheet.create({
@@ -41,6 +80,13 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     textAlign: 'center',
+    marginBottom: 20,
     color: '#666',
+  },
+  message: {
+    fontSize: 18,
+    textAlign: 'center',
+    color: '#FF6B6B',
+    fontWeight: '600',
   },
 });

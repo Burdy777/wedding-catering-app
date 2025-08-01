@@ -112,7 +112,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onSkip }) => {
           pagingEnabled
           showsHorizontalScrollIndicator={false}
           onScroll={handleScroll}
-          scrollEventThrottle={16}
+          scrollEventThrottle={1}
           style={styles.scrollView}
         >
           {images.map((image, index) => (
@@ -158,7 +158,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onSkip }) => {
               colors={['#FF6B6B', '#FF8E8E']}
               style={styles.skipButtonGradient}
             >
-              <Text style={styles.skipButtonText}>Accéder à l'accueil</Text>
+              <Text style={styles.skipButtonText}>Se connecter</Text>
             </LinearGradient>
           </TouchableOpacity>
         </Animated.View>
